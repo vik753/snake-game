@@ -1,16 +1,35 @@
-# This is a sample Python script.
+import time
+from turtle import Screen
+from snake import Snake
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+screen = Screen()
+screen.setup(width=600, height=600)
+screen.bgcolor("slategrey")
+screen.title("Snake Game")
+screen.tracer(0)
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+snake = Snake()
+game_is_on = True
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+def stop_game():
+    global game_is_on
+    game_is_on = False
+
+
+screen.onkey(snake.left, "Left")
+screen.onkey(snake.right, "Right")
+screen.onkey(stop_game, "Escape")
+screen.listen()
+
+while game_is_on:
+    screen.update()
+    time.sleep(0.2)
+
+    snake.move()
+
+
+
+screen.exitonclick()
